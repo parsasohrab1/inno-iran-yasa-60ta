@@ -1,6 +1,8 @@
-# Validation Protocol — Path to TRL 5
+# Validation Protocol — Plant path beyond public-data maturity level 5
 
-**Goal:** demonstrate the inspection system in a *relevant environment* (TRL 5): the integrated pipeline, tested on representative real parts, with realistic imaging and line pace. This document defines how; it does not claim the result. Until the evidence below exists, the system is at best TRL 3–4 (components proven on synthetic/public data and in software tests).
+**Public-data maturity level 5** (KolektorSDD2 held-out + Magnetic Tile external checks) is measured in `results/maturity5/` via `python -m ai.validation.public_surface_eval`. That evidence validates the *inspection-analytics software* on real public images; it does **not** claim Iran Yasa factory deployment.
+
+**Goal of this document:** the additional plant-relevant path (real Iran Yasa parts, imaging hardware, line pace). Until the plant evidence below exists, factory deployment claims remain unsupported even though the public-data maturity level 5 study is complete.
 
 ## 1. Current evidence vs. TRL 5 requirement
 | Needed for TRL 5 | Status |
@@ -18,7 +20,7 @@
 
 **Phase C — Shadow mode on the line.** System runs on the live line for ≥ 72 h at line pace, **not** controlling rejects; QC inspects every NG/Review and a random ≥ 5 % sample of OK parts. *Exit:* §4 criteria hold on shadow-mode data; uptime ≥ 99 % over 72 h (SRS §8.5).
 
-**Phase D — Supervised pilot.** Decisions drive operator hand-off under supervision for ≥ 4 weeks. TRL 5 is declared when Phases A–C evidence is reviewed and signed off (§7). (Phase D contributes towards TRL 6.)
+**Phase D — Supervised pilot.** Decisions drive operator hand-off under supervision for ≥ 4 weeks. Plant-relevant maturity beyond the public-data study is declared when Phases A–C evidence is reviewed and signed off (§7).
 
 ## 3. Data and sample sizes
 - **Blind test set:** real parts only, collected separately from any training/validation image, never used for tuning, thresholds, or model selection. Split by **physical part / production lot**, not by image, to avoid leakage between augmented or repeated captures.
@@ -59,7 +61,7 @@ Note: `hil_replay` counts *Review* as flagged (a human stops the part). Report s
 ## 6. Records and traceability
 Keep for every run: model hash, commit SHA, dataset manifest (file list + hash), threshold settings, hardware/software versions, raw `hil_report.json`, operator, date. Every NG/Review decision stores timestamp, part id, line, shift (FR-3-1) and the reviewer's verdict; reviewed labels are the source for retraining and must not leak into the blind set.
 
-## 7. Sign-off checklist (TRL 5 exit)
+## 7. Sign-off checklist (plant-relevant exit)
 - [ ] Blind real-data test set frozen and hashed
 - [ ] §4 criteria 1–7 pass with confidence intervals reported
 - [ ] Phase C 72 h shadow run complete, QC-verified sample reported

@@ -1,0 +1,775 @@
+{
+  "product": "iran-yasa",
+  "maturity_level": 5,
+  "generated_at_utc": "2026-12-15T06:54:27Z",
+  "runtime_sec": 42.52,
+  "seed": 42,
+  "claim_scope": "Offline visual surface-defect screening and risk-ranked inspection planning on public industrial images. Not plant deployment, not closed-loop reject control, not API 580/581 RBI certification, not corrosion remaining-life estimation.",
+  "differentiation": {
+    "techinco-RBI": "tabular integrity/RBI risk-matrix screening \u2014 not used here",
+    "corrosion-60ta": "corrosion rate / remaining-life prioritization \u2014 not used here",
+    "iran-yasa": "image-based surface-defect detection + risk-ranked visual QC triage"
+  },
+  "datasets": {
+    "primary": {
+      "name": "KolektorSDD2",
+      "path": "data/real/kolektorsdd2",
+      "licence": "CC BY-NC-SA 4.0",
+      "url": "https://go.vicos.si/kolektorsdd2",
+      "page": "https://www.vicos.si/resources/kolektorsdd2/",
+      "n_train": 2333,
+      "n_test": 1004,
+      "n_fit": 1866,
+      "n_calibration": 467
+    },
+    "external": {
+      "name": "Magnetic Tile Defect",
+      "path": "data/real/magnetic-tile",
+      "licence": "Research use (repository terms); cite Huang et al.",
+      "url": "https://github.com/abin24/Magnetic-tile-defect-datasets.",
+      "n": 1344
+    },
+    "provenance": {
+      "downloaded_at_utc": "2026-12-15T06:50:18Z",
+      "datasets": {
+        "kolektorsdd2": {
+          "url": "https://go.vicos.si/kolektorsdd2",
+          "page": "https://www.vicos.si/resources/kolektorsdd2/",
+          "licence": "CC BY-NC-SA 4.0",
+          "citation": "Bo\u017ei\u010d et al., Computers in Industry, 2021 (KolektorSDD2)",
+          "sha256": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+          "bytes": 853126555,
+          "path": "data/real/kolektorsdd2"
+        },
+        "magnetic-tile": {
+          "url": "https://github.com/abin24/Magnetic-tile-defect-datasets./archive/refs/heads/master.zip",
+          "page": "https://github.com/abin24/Magnetic-tile-defect-datasets.",
+          "licence": "Research use (see repository README; cite Huang et al.)",
+          "citation": "Huang et al., magnetic-tile defect dataset",
+          "sha256": "39bd97027c027116dc97f858db6e5028f98fdcf94b70e695c063f74e40976cf5",
+          "bytes": 53002224,
+          "path": "data/real/magnetic-tile"
+        }
+      }
+    }
+  },
+  "baselines": [
+    "isolation_forest",
+    "logistic_regression",
+    "random_forest"
+  ],
+  "proposed_model": "gradient_boosting",
+  "ksdd2_calibration": {
+    "n": 467,
+    "n_pos": 49,
+    "n_neg": 418,
+    "models": {
+      "isolation_forest": {
+        "roc_auc": 0.9071867981642417,
+        "pr_auc": 0.6884999992886897,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.9068188811880988,
+          "auc_lo": 0.8643322719885136,
+          "auc_hi": 0.9430558768955231,
+          "n_boot": 400
+        },
+        "threshold": 0.10907967170474797,
+        "f1": 0.6301369863013698,
+        "precision": 0.9583333333333334,
+        "recall": 0.46938775510204084,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 23,
+            "defects_caught": 7,
+            "capture_rate": 0.14285714285714285,
+            "precision_at_budget": 0.30434782608695654
+          },
+          "budget_10pct": {
+            "inspected": 47,
+            "defects_caught": 7,
+            "capture_rate": 0.14285714285714285,
+            "precision_at_budget": 0.14893617021276595
+          },
+          "budget_20pct": {
+            "inspected": 93,
+            "defects_caught": 12,
+            "capture_rate": 0.24489795918367346,
+            "precision_at_budget": 0.12903225806451613
+          },
+          "budget_30pct": {
+            "inspected": 140,
+            "defects_caught": 22,
+            "capture_rate": 0.4489795918367347,
+            "precision_at_budget": 0.15714285714285714
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "logistic_regression": {
+        "roc_auc": 0.9001074113856069,
+        "pr_auc": 0.7928214970301103,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.9011897864407432,
+          "auc_lo": 0.8341054683939477,
+          "auc_hi": 0.9642774041000648,
+          "n_boot": 400
+        },
+        "threshold": 0.7374583562509995,
+        "f1": 0.782608695652174,
+        "precision": 0.8372093023255814,
+        "recall": 0.7346938775510204,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 23,
+            "defects_caught": 14,
+            "capture_rate": 0.2857142857142857,
+            "precision_at_budget": 0.6086956521739131
+          },
+          "budget_10pct": {
+            "inspected": 47,
+            "defects_caught": 28,
+            "capture_rate": 0.5714285714285714,
+            "precision_at_budget": 0.5957446808510638
+          },
+          "budget_20pct": {
+            "inspected": 93,
+            "defects_caught": 37,
+            "capture_rate": 0.7551020408163265,
+            "precision_at_budget": 0.3978494623655914
+          },
+          "budget_30pct": {
+            "inspected": 140,
+            "defects_caught": 37,
+            "capture_rate": 0.7551020408163265,
+            "precision_at_budget": 0.2642857142857143
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "random_forest": {
+        "roc_auc": 0.9458304853041696,
+        "pr_auc": 0.8393587756014419,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.9438795379732307,
+          "auc_lo": 0.8990942788607565,
+          "auc_hi": 0.9784747776863251,
+          "n_boot": 400
+        },
+        "threshold": 0.26539775440610414,
+        "f1": 0.7789473684210526,
+        "precision": 0.8043478260869565,
+        "recall": 0.7551020408163265,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 23,
+            "defects_caught": 23,
+            "capture_rate": 0.46938775510204084,
+            "precision_at_budget": 1.0
+          },
+          "budget_10pct": {
+            "inspected": 47,
+            "defects_caught": 33,
+            "capture_rate": 0.673469387755102,
+            "precision_at_budget": 0.7021276595744681
+          },
+          "budget_20pct": {
+            "inspected": 93,
+            "defects_caught": 39,
+            "capture_rate": 0.7959183673469388,
+            "precision_at_budget": 0.41935483870967744
+          },
+          "budget_30pct": {
+            "inspected": 140,
+            "defects_caught": 43,
+            "capture_rate": 0.8775510204081632,
+            "precision_at_budget": 0.30714285714285716
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "gradient_boosting": {
+        "roc_auc": 0.9159261790840738,
+        "pr_auc": 0.8338495026978471,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.9150534658182727,
+          "auc_lo": 0.8563676865528191,
+          "auc_hi": 0.9627347096891805,
+          "n_boot": 400
+        },
+        "threshold": 0.47858336233225435,
+        "f1": 0.813953488372093,
+        "precision": 0.9459459459459459,
+        "recall": 0.7142857142857143,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 23,
+            "defects_caught": 23,
+            "capture_rate": 0.46938775510204084,
+            "precision_at_budget": 1.0
+          },
+          "budget_10pct": {
+            "inspected": 47,
+            "defects_caught": 35,
+            "capture_rate": 0.7142857142857143,
+            "precision_at_budget": 0.7446808510638298
+          },
+          "budget_20pct": {
+            "inspected": 93,
+            "defects_caught": 40,
+            "capture_rate": 0.8163265306122449,
+            "precision_at_budget": 0.43010752688172044
+          },
+          "budget_30pct": {
+            "inspected": 140,
+            "defects_caught": 40,
+            "capture_rate": 0.8163265306122449,
+            "precision_at_budget": 0.2857142857142857
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      }
+    }
+  },
+  "ksdd2_heldout_test": {
+    "n": 1004,
+    "n_pos": 110,
+    "n_neg": 894,
+    "models": {
+      "isolation_forest": {
+        "roc_auc": 0.8301911734797641,
+        "pr_auc": 0.6127773260304292,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.8304062361423012,
+          "auc_lo": 0.7773484577755465,
+          "auc_hi": 0.8742427732878555,
+          "n_boot": 400
+        },
+        "threshold": 0.10907967170474797,
+        "f1": 0.4383561643835616,
+        "precision": 0.8888888888888888,
+        "recall": 0.2909090909090909,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 50,
+            "defects_caught": 22,
+            "capture_rate": 0.2,
+            "precision_at_budget": 0.44
+          },
+          "budget_10pct": {
+            "inspected": 100,
+            "defects_caught": 27,
+            "capture_rate": 0.24545454545454545,
+            "precision_at_budget": 0.27
+          },
+          "budget_20pct": {
+            "inspected": 201,
+            "defects_caught": 39,
+            "capture_rate": 0.35454545454545455,
+            "precision_at_budget": 0.19402985074626866
+          },
+          "budget_30pct": {
+            "inspected": 301,
+            "defects_caught": 48,
+            "capture_rate": 0.43636363636363634,
+            "precision_at_budget": 0.15946843853820597
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "logistic_regression": {
+        "roc_auc": 0.9036302623550946,
+        "pr_auc": 0.7592260294710418,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.9039941719581709,
+          "auc_lo": 0.8670490688703897,
+          "auc_hi": 0.9347225559776554,
+          "n_boot": 400
+        },
+        "threshold": 0.7374583562509995,
+        "f1": 0.7014218009478673,
+        "precision": 0.7326732673267327,
+        "recall": 0.6727272727272727,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 50,
+            "defects_caught": 31,
+            "capture_rate": 0.2818181818181818,
+            "precision_at_budget": 0.62
+          },
+          "budget_10pct": {
+            "inspected": 100,
+            "defects_caught": 57,
+            "capture_rate": 0.5181818181818182,
+            "precision_at_budget": 0.57
+          },
+          "budget_20pct": {
+            "inspected": 201,
+            "defects_caught": 76,
+            "capture_rate": 0.6909090909090909,
+            "precision_at_budget": 0.3781094527363184
+          },
+          "budget_30pct": {
+            "inspected": 301,
+            "defects_caught": 83,
+            "capture_rate": 0.7545454545454545,
+            "precision_at_budget": 0.2757475083056478
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "random_forest": {
+        "roc_auc": 0.9231035184055317,
+        "pr_auc": 0.7913452035478199,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.9233871621317782,
+          "auc_lo": 0.8882648122905509,
+          "auc_hi": 0.9509980047718772,
+          "n_boot": 400
+        },
+        "threshold": 0.26539775440610414,
+        "f1": 0.7047619047619048,
+        "precision": 0.74,
+        "recall": 0.6727272727272727,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 50,
+            "defects_caught": 49,
+            "capture_rate": 0.44545454545454544,
+            "precision_at_budget": 0.98
+          },
+          "budget_10pct": {
+            "inspected": 100,
+            "defects_caught": 69,
+            "capture_rate": 0.6272727272727273,
+            "precision_at_budget": 0.69
+          },
+          "budget_20pct": {
+            "inspected": 201,
+            "defects_caught": 83,
+            "capture_rate": 0.7545454545454545,
+            "precision_at_budget": 0.4129353233830846
+          },
+          "budget_30pct": {
+            "inspected": 301,
+            "defects_caught": 94,
+            "capture_rate": 0.8545454545454545,
+            "precision_at_budget": 0.3122923588039867
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "gradient_boosting": {
+        "roc_auc": 0.9178564165141345,
+        "pr_auc": 0.784007176189321,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.9181133990657991,
+          "auc_lo": 0.8827517197173599,
+          "auc_hi": 0.9455924631326648,
+          "n_boot": 400
+        },
+        "threshold": 0.47858336233225435,
+        "f1": 0.7368421052631579,
+        "precision": 0.875,
+        "recall": 0.6363636363636364,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 50,
+            "defects_caught": 45,
+            "capture_rate": 0.4090909090909091,
+            "precision_at_budget": 0.9
+          },
+          "budget_10pct": {
+            "inspected": 100,
+            "defects_caught": 71,
+            "capture_rate": 0.6454545454545455,
+            "precision_at_budget": 0.71
+          },
+          "budget_20pct": {
+            "inspected": 201,
+            "defects_caught": 82,
+            "capture_rate": 0.7454545454545455,
+            "precision_at_budget": 0.4079601990049751
+          },
+          "budget_30pct": {
+            "inspected": 301,
+            "defects_caught": 96,
+            "capture_rate": 0.8727272727272727,
+            "precision_at_budget": 0.31893687707641194
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      }
+    }
+  },
+  "magnetic_tile_zeroshot_transfer": {
+    "n": 1344,
+    "n_pos": 392,
+    "n_neg": 952,
+    "models": {
+      "isolation_forest": {
+        "roc_auc": 0.43946417852855424,
+        "pr_auc": 0.25539367842639416,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.4392098632419831,
+          "auc_lo": 0.4108085797197257,
+          "auc_hi": 0.47130924539821323,
+          "n_boot": 400
+        },
+        "threshold": 0.10907967170474797,
+        "f1": 0.45161290322580644,
+        "precision": 0.2916666666666667,
+        "recall": 1.0,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 67,
+            "defects_caught": 20,
+            "capture_rate": 0.05102040816326531,
+            "precision_at_budget": 0.29850746268656714
+          },
+          "budget_10pct": {
+            "inspected": 134,
+            "defects_caught": 27,
+            "capture_rate": 0.06887755102040816,
+            "precision_at_budget": 0.20149253731343283
+          },
+          "budget_20pct": {
+            "inspected": 269,
+            "defects_caught": 47,
+            "capture_rate": 0.11989795918367346,
+            "precision_at_budget": 0.17472118959107807
+          },
+          "budget_30pct": {
+            "inspected": 403,
+            "defects_caught": 64,
+            "capture_rate": 0.16326530612244897,
+            "precision_at_budget": 0.1588089330024814
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "logistic_regression": {
+        "roc_auc": 0.4947827345223803,
+        "pr_auc": 0.2885078723894989,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.4945509662542531,
+          "auc_lo": 0.46720349221021384,
+          "auc_hi": 0.5201974816690863,
+          "n_boot": 400
+        },
+        "threshold": 0.7374583562509995,
+        "f1": 0.3089622641509434,
+        "precision": 0.28728070175438597,
+        "recall": 0.33418367346938777,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 67,
+            "defects_caught": 45,
+            "capture_rate": 0.11479591836734694,
+            "precision_at_budget": 0.6716417910447762
+          },
+          "budget_10pct": {
+            "inspected": 134,
+            "defects_caught": 46,
+            "capture_rate": 0.11734693877551021,
+            "precision_at_budget": 0.34328358208955223
+          },
+          "budget_20pct": {
+            "inspected": 269,
+            "defects_caught": 48,
+            "capture_rate": 0.12244897959183673,
+            "precision_at_budget": 0.17843866171003717
+          },
+          "budget_30pct": {
+            "inspected": 403,
+            "defects_caught": 78,
+            "capture_rate": 0.1989795918367347,
+            "precision_at_budget": 0.1935483870967742
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "random_forest": {
+        "roc_auc": 0.5050296904476076,
+        "pr_auc": 0.3119139917728029,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.5047633719962834,
+          "auc_lo": 0.47428488822886755,
+          "auc_hi": 0.5372287666191634,
+          "n_boot": 400
+        },
+        "threshold": 0.26539775440610414,
+        "f1": 0.45291738879260546,
+        "precision": 0.292755787901419,
+        "recall": 1.0,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 67,
+            "defects_caught": 33,
+            "capture_rate": 0.08418367346938775,
+            "precision_at_budget": 0.4925373134328358
+          },
+          "budget_10pct": {
+            "inspected": 134,
+            "defects_caught": 47,
+            "capture_rate": 0.11989795918367346,
+            "precision_at_budget": 0.35074626865671643
+          },
+          "budget_20pct": {
+            "inspected": 269,
+            "defects_caught": 84,
+            "capture_rate": 0.21428571428571427,
+            "precision_at_budget": 0.31226765799256506
+          },
+          "budget_30pct": {
+            "inspected": 403,
+            "defects_caught": 107,
+            "capture_rate": 0.2729591836734694,
+            "precision_at_budget": 0.2655086848635236
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "gradient_boosting": {
+        "roc_auc": 0.4892358729205969,
+        "pr_auc": 0.29023922998782825,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.48838779191076953,
+          "auc_lo": 0.45690427726646216,
+          "auc_hi": 0.5204237750391268,
+          "n_boot": 400
+        },
+        "threshold": 0.47858336233225435,
+        "f1": 0.45161290322580644,
+        "precision": 0.2916666666666667,
+        "recall": 1.0,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 67,
+            "defects_caught": 44,
+            "capture_rate": 0.11224489795918367,
+            "precision_at_budget": 0.6567164179104478
+          },
+          "budget_10pct": {
+            "inspected": 134,
+            "defects_caught": 76,
+            "capture_rate": 0.19387755102040816,
+            "precision_at_budget": 0.5671641791044776
+          },
+          "budget_20pct": {
+            "inspected": 269,
+            "defects_caught": 116,
+            "capture_rate": 0.29591836734693877,
+            "precision_at_budget": 0.4312267657992565
+          },
+          "budget_30pct": {
+            "inspected": 403,
+            "defects_caught": 130,
+            "capture_rate": 0.33163265306122447,
+            "precision_at_budget": 0.3225806451612903
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      }
+    }
+  },
+  "magnetic_tile_indomain": {
+    "n": 404,
+    "n_pos": 118,
+    "n_neg": 286,
+    "models": {
+      "isolation_forest": {
+        "roc_auc": 0.5457212279246177,
+        "pr_auc": 0.3374772362352386,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.5465058571777957,
+          "auc_lo": 0.4800745824832324,
+          "auc_hi": 0.6061456018092489,
+          "n_boot": 400
+        },
+        "threshold": -0.11194178427863843,
+        "f1": 0.4392156862745098,
+        "precision": 0.2857142857142857,
+        "recall": 0.9491525423728814,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 20,
+            "defects_caught": 8,
+            "capture_rate": 0.06779661016949153,
+            "precision_at_budget": 0.4
+          },
+          "budget_10pct": {
+            "inspected": 40,
+            "defects_caught": 11,
+            "capture_rate": 0.09322033898305085,
+            "precision_at_budget": 0.275
+          },
+          "budget_20pct": {
+            "inspected": 81,
+            "defects_caught": 20,
+            "capture_rate": 0.1694915254237288,
+            "precision_at_budget": 0.24691358024691357
+          },
+          "budget_30pct": {
+            "inspected": 121,
+            "defects_caught": 26,
+            "capture_rate": 0.22033898305084745,
+            "precision_at_budget": 0.21487603305785125
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "logistic_regression": {
+        "roc_auc": 0.681373711034728,
+        "pr_auc": 0.5218374411981036,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.6813211401321462,
+          "auc_lo": 0.6206762683446675,
+          "auc_hi": 0.7379761549771547,
+          "n_boot": 400
+        },
+        "threshold": 0.4693273387285911,
+        "f1": 0.5,
+        "precision": 0.39603960396039606,
+        "recall": 0.6779661016949152,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 20,
+            "defects_caught": 14,
+            "capture_rate": 0.11864406779661017,
+            "precision_at_budget": 0.7
+          },
+          "budget_10pct": {
+            "inspected": 40,
+            "defects_caught": 22,
+            "capture_rate": 0.1864406779661017,
+            "precision_at_budget": 0.55
+          },
+          "budget_20pct": {
+            "inspected": 81,
+            "defects_caught": 33,
+            "capture_rate": 0.2796610169491525,
+            "precision_at_budget": 0.4074074074074074
+          },
+          "budget_30pct": {
+            "inspected": 121,
+            "defects_caught": 40,
+            "capture_rate": 0.3389830508474576,
+            "precision_at_budget": 0.3305785123966942
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "random_forest": {
+        "roc_auc": 0.6870333056773734,
+        "pr_auc": 0.5082443902256066,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.6877837358320358,
+          "auc_lo": 0.6325604694815576,
+          "auc_hi": 0.7412462027693507,
+          "n_boot": 400
+        },
+        "threshold": 0.6431133119598317,
+        "f1": 0.14173228346456693,
+        "precision": 1.0,
+        "recall": 0.07627118644067797,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 20,
+            "defects_caught": 8,
+            "capture_rate": 0.06779661016949153,
+            "precision_at_budget": 0.4
+          },
+          "budget_10pct": {
+            "inspected": 40,
+            "defects_caught": 16,
+            "capture_rate": 0.13559322033898305,
+            "precision_at_budget": 0.4
+          },
+          "budget_20pct": {
+            "inspected": 81,
+            "defects_caught": 26,
+            "capture_rate": 0.22033898305084745,
+            "precision_at_budget": 0.32098765432098764
+          },
+          "budget_30pct": {
+            "inspected": 121,
+            "defects_caught": 38,
+            "capture_rate": 0.3220338983050847,
+            "precision_at_budget": 0.3140495867768595
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      },
+      "gradient_boosting": {
+        "roc_auc": 0.6790328315752044,
+        "pr_auc": 0.484388046304,
+        "bootstrap_roc_auc": {
+          "auc_mean": 0.6805254279464844,
+          "auc_lo": 0.6213613667591273,
+          "auc_hi": 0.7403227418065548,
+          "n_boot": 400
+        },
+        "threshold": 0.3647150192599394,
+        "f1": 0.42990654205607476,
+        "precision": 0.4791666666666667,
+        "recall": 0.3898305084745763,
+        "inspection_capture": {
+          "budget_5pct": {
+            "inspected": 20,
+            "defects_caught": 10,
+            "capture_rate": 0.0847457627118644,
+            "precision_at_budget": 0.5
+          },
+          "budget_10pct": {
+            "inspected": 40,
+            "defects_caught": 15,
+            "capture_rate": 0.1271186440677966,
+            "precision_at_budget": 0.375
+          },
+          "budget_20pct": {
+            "inspected": 81,
+            "defects_caught": 30,
+            "capture_rate": 0.2542372881355932,
+            "precision_at_budget": 0.37037037037037035
+          },
+          "budget_30pct": {
+            "inspected": 121,
+            "defects_caught": 40,
+            "capture_rate": 0.3389830508474576,
+            "precision_at_budget": 0.3305785123966942
+          }
+        },
+        "random_capture_at_10pct": 0.1
+      }
+    }
+  },
+  "headline_metrics": {
+    "heldout_roc_auc": 0.9178564165141345,
+    "heldout_pr_auc": 0.784007176189321,
+    "heldout_f1": 0.7368421052631579,
+    "heldout_bootstrap_roc_auc_95ci": {
+      "auc_mean": 0.9181133990657991,
+      "auc_lo": 0.8827517197173599,
+      "auc_hi": 0.9455924631326648,
+      "n_boot": 400
+    },
+    "capture_at_10pct_budget": 0.6454545454545455,
+    "capture_at_20pct_budget": 0.7454545454545455,
+    "external_zeroshot_roc_auc": 0.4892358729205969,
+    "external_indomain_roc_auc": 0.6790328315752044
+  },
+  "figures": [
+    "results/maturity5/figures/fig1_ksdd2_roc.png",
+    "results/maturity5/figures/fig2_inspection_capture.png",
+    "results/maturity5/figures/fig3_budget_bars.png",
+    "results/maturity5/figures/fig4_external_transfer_auc.png"
+  ],
+  "limits": [
+    "KolektorSDD2 and Magnetic Tile are not Iran Yasa rubber compounds; domain shift remains.",
+    "Classical texture features + tree/linear classifiers \u2014 not a substitute for fine-tuned YOLO on plant images.",
+    "Zero-shot transfer AUC is expected to degrade; report both zeroshot and in-domain MT results.",
+    "No line-pace PLC/camera integration, no 72 h shadow mode, no closed-loop reject actuation.",
+    "CC BY-NC-SA restricts commercial redistribution of KolektorSDD2; research evaluation only."
+  ],
+  "reproduce": "python -m ai.validation.public_surface_eval"
+}

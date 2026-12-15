@@ -1,0 +1,23 @@
+{
+  "downloaded_at_utc": "2026-12-15T06:50:18Z",
+  "datasets": {
+    "kolektorsdd2": {
+      "url": "https://go.vicos.si/kolektorsdd2",
+      "page": "https://www.vicos.si/resources/kolektorsdd2/",
+      "licence": "CC BY-NC-SA 4.0",
+      "citation": "Božič et al., Computers in Industry, 2021 (KolektorSDD2)",
+      "sha256": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+      "bytes": 853126555,
+      "path": "data/real/kolektorsdd2"
+    },
+    "magnetic-tile": {
+      "url": "https://github.com/abin24/Magnetic-tile-defect-datasets./archive/refs/heads/master.zip",
+      "page": "https://github.com/abin24/Magnetic-tile-defect-datasets.",
+      "licence": "Research use (see repository README; cite Huang et al.)",
+      "citation": "Huang et al., magnetic-tile defect dataset",
+      "sha256": "39bd97027c027116dc97f858db6e5028f98fdcf94b70e695c063f74e40976cf5",
+      "bytes": 53002224,
+      "path": "data/real/magnetic-tile"
+    }
+  }
+}

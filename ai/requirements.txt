@@ -4,6 +4,7 @@ pillow
 tqdm
 scipy
 scikit-image
+scikit-learn
 matplotlib
 pyyaml
 pytest
