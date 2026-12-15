@@ -1,12 +1,14 @@
-# Real-data sources (candidates — mark as downloaded only after the file is actually in place)
+# Real-data sources (downloaded for maturity level 5)
 
-| Source | Relevance | Licence | Status |
-|---|---|---|---|
-| Roboflow Universe "oringdefect" (o-ring-defect-detection) | Rubber O-rings; crack, cutting, inner-stamped defects | CC BY 4.0 | not downloaded |
-| Roboflow Universe "o-ring data" (o-ring-defect-detection/o-ring-data-6ypfi) | Rubber O-rings | CC BY 4.0 | not downloaded |
-| Roboflow Universe "Everint_Rubber_dataset_00" | Rubber defects | check page | not downloaded |
-| KolektorSDD2 (ViCoS) | Real industrial surface defects (commutators) — transfer/pre-training only | research use, see page | not downloaded |
+| Source | Relevance | Licence | Status | SHA-256 (zip) |
+|---|---|---|---|---|
+| [KolektorSDD2](https://www.vicos.si/resources/kolektorsdd2/) (`https://go.vicos.si/kolektorsdd2`) | Real industrial surface defects with pixel GT; primary held-out validation | CC BY-NC-SA 4.0 | downloaded → `data/real/kolektorsdd2/` | see `kolektorsdd2.sha256` / `provenance.json` |
+| [Magnetic Tile Defect](https://github.com/abin24/Magnetic-tile-defect-datasets.) | External domain (tile surface defects); zeroshot + in-domain checks | Research use (cite Huang et al.) | downloaded → `data/real/magnetic-tile/` | see `magnetic-tile.sha256` / `provenance.json` |
 
-None of these match the factory's own parts or its 8 defect classes exactly; class mapping to the SRS taxonomy is manual.
+**Not used (mutex with siblings):** PHMSA pipeline incident tables (reserved for techinco-RBI / corrosion-60ta tabular integrity studies).
 
-Roboflow Universe pages return HTTP 403 to automated fetches and downloads need a Roboflow account/API key, so the three Roboflow sets must be exported by the user into `data/real/<name>/` (YOLOv8 format).
+**Not used (blocked automation):** Roboflow Universe O-ring sets (HTTP 403 / account export required).
+
+These public sets are **not** Iran Yasa rubber compounds; they validate the inspection-analytics software stack under domain shift. Class mapping to the SRS 8-class rubber taxonomy is out of scope for this public-data study (binary / surface-defect screening).
+
+Provenance file: `data/real/provenance.json` (URL, licence, checksum, download UTC date).
